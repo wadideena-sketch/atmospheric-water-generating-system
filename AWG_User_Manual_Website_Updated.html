@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atmospheric Water Generator User Manual</title>
+  <style>
+    :root{
+      --bg:#eef9fb; --card:#ffffff; --text:#17313b; --muted:#5f7680; --primary:#087f8c; --secondary:#0b3954; --accent:#7bdff2; --soft:#e5fbff; --warn:#fff3cd;
+    }
+    *{box-sizing:border-box; scroll-behavior:smooth}
+    body{margin:0; font-family:Inter,Segoe UI,Arial,sans-serif; color:var(--text); background:linear-gradient(135deg,#e8fbff 0%,#f7fffe 45%,#eef7ff 100%); line-height:1.65}
+    header{position:relative; overflow:hidden; background:linear-gradient(135deg,rgba(8,127,140,.95),rgba(11,57,84,.97)); color:white; padding:72px 20px 56px; text-align:center}
+    header:before{content:""; position:absolute; width:360px; height:360px; border-radius:50%; background:rgba(123,223,242,.22); right:-90px; top:-100px}
+    header:after{content:""; position:absolute; width:230px; height:230px; border-radius:50%; background:rgba(255,255,255,.13); left:-70px; bottom:-90px}
+    .hero{position:relative; max-width:1050px; margin:auto; z-index:1}
+    .badge{display:inline-block; padding:8px 14px; border:1px solid rgba(255,255,255,.45); border-radius:999px; background:rgba(255,255,255,.14); backdrop-filter:blur(6px); font-size:14px; margin-bottom:16px}
+    h1{font-size:clamp(2.1rem,5vw,4.3rem); margin:0 0 10px; letter-spacing:-1px}
+    .subtitle{max-width:760px; margin:0 auto 26px; color:#e9fbff; font-size:1.1rem}
+    .hero-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:30px}
+    .hero-card{background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.22); border-radius:22px; padding:18px; backdrop-filter:blur(8px)}
+    .hero-card strong{display:block; font-size:1.1rem}
+    nav{position:sticky; top:0; z-index:20; background:rgba(255,255,255,.88); backdrop-filter:blur(12px); border-bottom:1px solid #d9edf2; padding:10px 16px; box-shadow:0 8px 25px rgba(0,0,0,.05)}
+    nav .links{max-width:1180px; margin:auto; display:flex; gap:10px; flex-wrap:wrap; justify-content:center}
+    nav a{color:var(--secondary); text-decoration:none; font-weight:700; font-size:14px; padding:8px 12px; border-radius:999px}
+    nav a:hover{background:var(--soft); color:var(--primary)}
+    main{max-width:1180px; margin:auto; padding:34px 18px 70px}
+    section{background:rgba(255,255,255,.88); border:1px solid #d9edf2; border-radius:28px; padding:30px; margin:22px 0; box-shadow:0 16px 40px rgba(11,57,84,.08)}
+    h2{color:var(--secondary); font-size:1.8rem; margin:0 0 16px; display:flex; align-items:center; gap:10px}
+    h2 span.icon{display:inline-grid; place-items:center; width:44px; height:44px; border-radius:14px; background:linear-gradient(135deg,var(--accent),#d7faff); color:var(--secondary)}
+    .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px}
+    .mini{background:var(--soft); border:1px solid #cdeff6; border-radius:20px; padding:18px}
+    .mini b{color:var(--primary)}
+    ul,ol{padding-left:22px} li{margin:8px 0}
+    .warning{background:var(--warn); border:1px solid #ffe08a; padding:16px 18px; border-radius:18px; font-weight:700}
+    table{width:100%; border-collapse:collapse; overflow:hidden; border-radius:18px; background:white; box-shadow:0 4px 18px rgba(0,0,0,.04)}
+    th,td{padding:14px 16px; text-align:left; border-bottom:1px solid #e7f0f3}
+    th{background:var(--secondary); color:white} tr:last-child td{border-bottom:none}
+    .steps{counter-reset:step; display:grid; gap:14px}
+    .step{position:relative; padding:16px 16px 16px 60px; background:#f7fdff; border:1px solid #d9edf2; border-radius:18px}
+    .step:before{counter-increment:step; content:counter(step); position:absolute; left:16px; top:15px; width:30px; height:30px; border-radius:50%; background:var(--primary); color:white; display:grid; place-items:center; font-weight:800}
+    footer{text-align:center; color:var(--muted); padding:30px 20px 50px}
+    .top-btn{display:inline-block; margin-top:20px; background:var(--primary); color:white; text-decoration:none; padding:12px 18px; border-radius:999px; font-weight:800}
+    @media(max-width:760px){.hero-grid{grid-template-columns:1fr} section{padding:22px} nav .links{justify-content:flex-start; overflow:auto; flex-wrap:nowrap} h2{font-size:1.45rem}}
+  </style>
+</head>
+<body>
+  <header id="top">
+    <div class="hero">
+      <div class="badge">User Manual • Atmospheric Water Generator</div>
+      <h1>AWG System Guide</h1>
+      <p class="subtitle">A complete, easy-to-follow manual for operating, maintaining, troubleshooting, and safely using an Atmospheric Water Generator that converts air moisture into drinkable water.</p>
+      <div class="hero-grid">
+        <div class="hero-card"><strong>Purpose</strong><span>Extracts moisture from air using condensation technology.</span></div>
+        <div class="hero-card"><strong>Users</strong><span>Households, small facilities, and trained maintenance technicians.</span></div>
+        <div class="hero-card"><strong>Best Conditions</strong><span>20–36 °C temperature and 40–80% humidity.</span></div>
+      </div>
+    </div>
+  </header>
+  <nav><div class="links">
+    <a href="#intro">Introduction</a><a href="#overview">System</a><a href="#safety">Safety</a><a href="#install">Install</a><a href="#operate">Operate</a><a href="#maintain">Maintenance</a><a href="#troubleshoot">Troubleshoot</a><a href="#faq">FAQ</a><a href="#performance">Performance</a><a href="#support">Support</a>
+  </div></nav>
+  <main>
+    <section id="intro"><h2><span class="icon">💧</span>Introduction</h2><p>This user manual provides instructions on how to operate and troubleshoot the Atmospheric Water Generator (AWG) system. The AWG is designed to extract moisture from the atmosphere and convert it into drinkable water using condensation technologies.</p><div class="grid"><div class="mini"><b>Intended for:</b><br>End-users such as households or small facilities.</div><div class="mini"><b>Also intended for:</b><br>Maintenance technicians who perform internal checks and repairs.</div></div></section>
+
+    <section id="overview"><h2><span class="icon">⚙️</span>System Overview</h2><p>The system operates through a simple water-generation cycle:</p><div class="steps"><div class="step">Suction of ambient air through a fan.</div><div class="step">Cooling air below dew point.</div><div class="step">Condensing water vapor into liquid.</div><div class="step">Filtering and mineralizing the collected water.</div><div class="step">Storing water in a clean tank for use.</div></div></section>
+
+    <section id="safety"><h2><span class="icon">⚠️</span>Safety Instructions</h2><ol><li>Do not operate in a very polluted or dusty environment.</li><li>Keep away from flammable materials.</li><li>Ensure proper grounding of electrical connections.</li><li>Do not open internal components while powered.</li><li>Only trained people should maintain the internal parts.</li></ol><div class="warning">Warning: Improper use may lead to electrical hazards or contaminated water.</div><div class="mini" style="margin-top:14px; border-color:#ffb3b3; background:#fff5f5;"><b style="color:#c1121f;">Problem Indication:</b><br>If a problem occurs, the system will show a <strong style="color:#c1121f;">red light</strong> on the control panel. Stop using the unit and check the troubleshooting guide.</div></section>
+
+    <section id="install"><h2><span class="icon">📍</span>Installation Guidelines</h2><h3>Location Requirements</h3><ul><li>Place in a well-ventilated area.</li><li>Avoid direct sunlight exposure.</li><li>Maintain at least 30 cm clearance around the unit.</li><li>Ideal humidity: above 30% for better water production.</li></ul><h3>Installation Process</h3><div class="steps"><div class="step">Position the unit on a flat surface.</div><div class="step">Connect to a stable power supply.</div><div class="step">Ensure drainage is available and clear.</div><div class="step">Turn on the main power switch.</div></div></section>
+
+    <section id="operate"><h2><span class="icon">▶️</span>Operating Instructions</h2><h3>Start-up</h3><ul><li>Press the power button.</li><li>Allow 5–10 minutes for condensation to take place.</li><li>Monitor the water level indicator.</li><li>Ensure airflow is not blocked.</li><li>Check for any unusual vibrations.</li></ul><h3>Shutdown</h3><ul><li>Press the power button.</li><li>Wait for the system to fully stop.</li><li>Disconnect the power if the unit will not be used for a long time.</li></ul></section>
+
+    <section id="maintain"><h2><span class="icon">🧰</span>Maintenance Procedures</h2><div class="grid"><div class="mini"><b>Daily</b><ul><li>Check water clarity.</li><li>Ensure no external dust buildup.</li></ul></div><div class="mini"><b>Weekly</b><ul><li>Clean air filter: wash and dry.</li><li>Inspect water tank.</li></ul></div><div class="mini"><b>Monthly</b><ul><li>Replace or clean carbon filters.</li><li>Inspect internal components by a technician.</li></ul></div><div class="mini"><b>Every 6 Months</b><ul><li>Replace filters.</li><li>Perform a full system check.</li></ul></div></div></section>
+
+    <section id="troubleshoot"><h2><span class="icon">🔎</span>Troubleshooting Guide</h2><p>If there is a fault, the control panel will display a <strong style="color:#c1121f;">red light</strong> to indicate that the system needs attention.</p><table><thead><tr><th>Problem</th><th>Possible Cause</th><th>Solution</th></tr></thead><tbody><tr><td>No water production</td><td>Low humidity</td><td>Move to a more humid area.</td></tr><tr><td>Weak airflow</td><td>Dirty filter</td><td>Clean or replace filters.</td></tr><tr><td>Bad taste or smell</td><td>Filter expired</td><td>Replace filters.</td></tr><tr><td>System not turning on</td><td>Power issue</td><td>Check connection.</td></tr><tr><td>Water leakage</td><td>Blocked drainage</td><td>Clean drainage system.</td></tr><tr><td>Red warning light is on</td><td>System fault, blocked airflow, dirty filter, full tank, or drainage problem</td><td>Turn off the unit, check the filter, airflow, tank, and drainage. If the red light remains on, contact a trained technician.</td></tr></tbody></table></section>
+
+    <section id="faq"><h2><span class="icon">❓</span>Frequently Asked Questions</h2><div class="grid"><div class="mini"><b>What does the red light mean?</b><br>The red light indicates that there is a problem or fault in the system. Check the troubleshooting guide before using the unit again.</div><div class="mini"><b>How long does it take to start producing water?</b><br>The unit usually needs about 5–10 minutes for condensation to begin.</div><div class="mini"><b>Why is the system producing little or no water?</b><br>Low humidity, blocked airflow, or a dirty filter can reduce water production.</div><div class="mini"><b>Can I open the internal parts myself?</b><br>No. Internal parts should only be maintained by trained people.</div><div class="mini"><b>How often should filters be replaced?</b><br>Filters should be checked regularly and replaced around every 6 months, or earlier if needed.</div><div class="mini"><b>Is the AWG suitable for dusty places?</b><br>No. Very dusty or polluted environments can affect water quality and system performance.</div></div></section>
+
+    <section id="performance"><h2><span class="icon">📈</span>Performance Conditions</h2><p>The AWG performs best under the following conditions:</p><div class="grid"><div class="mini"><b>Temperature:</b><br>20–36 °C</div><div class="mini"><b>Humidity:</b><br>40–80%</div><div class="mini"><b>Important:</b><br>Low humidity will gradually reduce water output.</div></div></section>
+
+    <section id="environment"><h2><span class="icon">🌱</span>Environmental and Sustainable Notes</h2><ul><li>Reduces dependency on bottled water.</li><li>Suitable for water-scarce regions.</li><li>Energy consumption must be monitored for efficiency.</li><li>Filters must be disposed of properly.</li></ul></section>
+
+    <section id="responsibilities"><h2><span class="icon">✅</span>User Responsibilities</h2><ul><li>Perform regular maintenance.</li><li>Ensure safe operation.</li><li>Monitor water quality.</li><li>Report faults regularly.</li></ul></section>
+
+    <section id="support"><h2><span class="icon">☎️</span>Technical Support</h2><p>For issues beyond basic troubleshooting:</p><ul><li>Contact trained technicians.</li><li>Do not attempt internal repairs yourself.</li><li>Keep a record of the maintenance history.</li></ul></section>
+
+    <section id="conclusion"><h2><span class="icon">🏁</span>Conclusion</h2><p>The AWG system provides a sustainable and innovative solution for water generation. Proper usage and regular maintenance ensure optimal performance, safety, and long-term reliability.</p><a class="top-btn" href="#top">Back to top ↑</a></section>
+  </main>
+  <footer>Atmospheric Water Generator User Manual Website</footer>
+</body>
+</html>
